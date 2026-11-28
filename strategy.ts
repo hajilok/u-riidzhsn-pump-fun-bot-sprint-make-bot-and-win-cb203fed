@@ -120,7 +120,7 @@ export const DEFAULT_PARAMS: Params = {
   slBps: 800n,
   trailArmBps: 1_000_000n,
   trailBps: 2_000n,
-  maxHold: 2,
+  maxHold: 1,
   exitOnDevSell: true,
   staleSlots: 1000000,
   exitFlowLamports: 1_000_000_000_000n,
