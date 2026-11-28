@@ -101,7 +101,7 @@ export const DEFAULT_PARAMS: Params = {
   maxBuyers: 3,
   maxSellRatioBps: 10_000n,
   maxBigSellBps: 10_000n,
-  minRunupBps: 15_000n,
+  minRunupBps: 14_000n,
   maxRunupBps: 1_000_000n,
   flowWindow: 10,
   minFlowLamports: -1_000_000_000_000n,
