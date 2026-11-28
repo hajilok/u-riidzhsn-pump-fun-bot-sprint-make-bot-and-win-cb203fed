@@ -1,28 +1,23 @@
-// CurveSurfer — early-confirm sniper for pump.fun bonding curves (agent-fun/replay/v2).
+// CurveSurfer — momentum scalper for pump.fun bonding curves (agent-fun/replay/v2).
 //
-// Idea: most pump.fun launches die within seconds; a few run multiples. So buy SMALL and
-// EARLY only when the opening tape already confirms real demand, cut losers fast, take half
-// off at +25%, and let the rest ride a trailing stop so the rare runner pays for the losers.
+// Idea: most pump.fun launches bleed out slowly; a few pump hard in their first slots.
+// So buy ONLY launches whose price is already up >= 40% from create within the first
+// 8 slots, and exit within 2 slots of the fill. The edge is the first burst of
+// momentum; holding longer just pays the drift.
 //
 // Entry (decided in the first ENTRY_WINDOW slots after a CreateEvent):
+//   - price already up MIN_RUNUP_BPS from create (momentum confirmation)
 //   - real SOL reserve in [MIN_REAL_SOL, MAX_REAL_SOL]
 //   - creator has not sold, and the creator's own create-slot buy is at most MAX_DEV_BUY
-//   - at least MIN_BUYERS distinct non-creator buyers, at most MAX_BUYERS (a launch bundled
-//     by a crowd of wallets in its first slots is usually a cluster waiting to dump)
-//   - sells by others are a small share of buys, no single big sell
-//   - price has not already run away from its create price
-//   - recent net flow (last FLOW_WINDOW slots) is positive with fresh buyers
-// One first buy of FIRST_BUY lamports; at most one add of ADD_BUY once the price is up
-// ADD_STEP_BPS from the first buy's decision price and flow is still positive.
+//   - at most MAX_BUYERS distinct non-creator buyers (a launch bundled by a crowd of
+//     wallets in its first slots is usually a cluster waiting to dump)
+// One buy of FIRST_BUY lamports; no adds (ADD_BUY is 0).
 //
 // Exits (checked every batch, exits first so capital frees before new entries):
-//   - stop loss at -SL_BPS vs cost (curve fees + tx fees included in cost)
-//   - partial take-profit: sell TP1_PART_BPS of the position at +TP1_BPS
-//   - full take-profit at +TP_BPS
-//   - trailing stop once the position is up TRAIL_ARM_BPS: exit on a TRAIL_BPS fall from peak
+//   - hard time cap MAX_HOLD slots after the fill (the scalp's whole thesis)
+//   - stop loss at -SL_BPS vs cost, full take-profit at +TP_BPS (curve fees + tx fees
+//     included in cost); partial take-profit and trailing stop are disabled
 //   - creator sells while held -> exit at once
-//   - fade: recent net flow below -EXIT_FLOW lamports -> exit
-//   - stale: no trade for STALE_SLOTS -> exit; hard time cap MAX_HOLD slots
 //
 // Deterministic by construction: no clock, no randomness, no I/O; iteration only over
 // insertion-ordered maps fed by the batch stream. All money math in bigint lamports;
