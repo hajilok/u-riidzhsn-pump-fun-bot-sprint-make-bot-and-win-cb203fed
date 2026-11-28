@@ -92,7 +92,7 @@ export interface Params {
 }
 
 export const DEFAULT_PARAMS: Params = {
-  entryWindow: 3,
+  entryWindow: 8,
   minRealSol: 300_000_000n,
   maxRealSol: 30_000_000_000n,
   maxDevBuy: 2_500_000_000n,
@@ -101,14 +101,14 @@ export const DEFAULT_PARAMS: Params = {
   maxBuyers: 3,
   maxSellRatioBps: 10_000n,
   maxBigSellBps: 10_000n,
-  minRunupBps: 0n,
+  minRunupBps: 11_000n,
   maxRunupBps: 1_000_000n,
   flowWindow: 10,
   minFlowLamports: -1_000_000_000_000n,
   minRecentBuyers: 0,
   skipDevSold: true,
   buySlippageBps: 10_000,
-  firstBuyLamports: 200_000_000n,
+  firstBuyLamports: 100_000_000n,
   addBuyLamports: 0n,
   addStepBps: 1_500n,
   addDelay: 2,
